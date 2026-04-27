@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Veterinária em Itapema | Vet Vale</title>
+<meta name="description" content="Clínica veterinária completa em Itapema-SC. Consulta, exames, raio-x, ultrassom e diagnóstico no mesmo lugar. Segunda a sábado, das 09h às 18h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g900: #0a2e1e;
+  --g800: #0f3d2e;
+  --g700: #1a5c43;
+  --g600: #2a7a5a;
+  --g500: #3d9673;
+  --g400: #52b788;
+  --g100: #d8f3dc;
+  --g50:  #eaf5f0;
+  --wh:   #ffffff;
+  --gr50: #f8f9fa;
+  --gr100:#f0f0f0;
+  --gr200:#e0e0e0;
+  --gr400:#9e9e9e;
+  --gr600:#6b6b6b;
+  --gr800:#3a3a3a;
+  --gr900:#1a1a1a;
+  --wa:   #25D366;
+  --wad:  #128C7E;
+  --r:    12px;
+  --rl:   20px;
+  --sh:   0 4px 16px rgba(0,0,0,.12);
+  --shl:  0 8px 32px rgba(0,0,0,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,sans-serif;color:var(--gr900);line-height:1.6;background:#fff}
+h1,h2,h3{line-height:1.2}
+img{display:block;max-width:100%}
+
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Inter',sans-serif;font-weight:700;font-size:16px;padding:16px 32px;border-radius:var(--r);border:none;cursor:pointer;text-decoration:none;transition:all .2s ease;white-space:nowrap}
+.btn-lg{font-size:18px;padding:18px 40px}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:var(--wad);transform:translateY(-2px);box-shadow:var(--sh)}
+.btn-primary{background:var(--g700);color:#fff}
+.btn-primary:hover{background:var(--g800);transform:translateY(-2px);box-shadow:var(--sh)}
+.btn-outline{background:transparent;color:var(--g700);border:2px solid var(--g700)}
+.btn-outline:hover{background:var(--g700);color:#fff;transform:translateY(-2px)}
+.btn-outline-wh{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.65)}
+.btn-outline-wh:hover{background:rgba(255,255,255,.15);border-color:#fff}
+
+/* SECTION HEADERS */
+.label{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g500);margin-bottom:12px}
+.title{font-size:clamp(26px,4vw,38px);font-weight:800;color:var(--gr900);margin-bottom:16px}
+.sub{font-size:18px;color:var(--gr600);max-width:640px;margin-bottom:48px;line-height:1.6}
+.label--wh{color:rgba(255,255,255,.6)}
+.title--wh{color:#fff}
+.sub--wh{color:rgba(255,255,255,.8)}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,var(--g900) 0%,var(--g700) 55%,var(--g500) 100%);padding:80px 0 72px;overflow:hidden;position:relative}
+.hero::after{content:'';position:absolute;top:-80px;right:-100px;width:520px;height:520px;background:radial-gradient(circle,rgba(255,255,255,.05) 0%,transparent 70%);pointer-events:none}
+.hero .container{display:flex;align-items:center;gap:56px;position:relative;z-index:1}
+.hero-content{flex:1}
+.hero-img{flex:0 0 420px;height:400px;border-radius:var(--rl);overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:14px;font-weight:600;padding:8px 16px;border-radius:100px;margin-bottom:24px}
+.hero h1{font-size:clamp(30px,5vw,52px);font-weight:900;color:#fff;line-height:1.1;margin-bottom:20px}
+.hero-sub{font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,.85);margin-bottom:36px;max-width:520px}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.hero-note{font-size:14px;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:8px}
+.hero-note::before{content:'';width:8px;height:8px;background:var(--g400);border-radius:50%;flex-shrink:0}
+
+/* ── ALERTS ── */
+.alerts{background:var(--gr50)}
+.alerts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:40px}
+.alert-card{background:#fff;border:1px solid var(--gr200);border-radius:var(--r);padding:22px;display:flex;align-items:flex-start;gap:16px;transition:all .2s}
+.alert-card:hover{border-color:var(--g400);box-shadow:0 2px 12px rgba(0,0,0,.08);transform:translateY(-2px)}
+.alert-icon{flex-shrink:0;width:44px;height:44px;border-radius:10px;background:#FFF3E0;display:flex;align-items:center;justify-content:center;font-size:22px}
+.alert-text{font-size:15px;font-weight:500;color:var(--gr800);line-height:1.4}
+.alerts-cta{text-align:center}
+
+/* ── DIFFERENTIALS ── */
+.diff-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.diff-card{background:var(--g50);border:1px solid var(--g100);border-radius:var(--rl);padding:32px 22px;text-align:center;transition:all .25s}
+.diff-card:hover{background:var(--g700);border-color:var(--g700);transform:translateY(-4px);box-shadow:var(--shl)}
+.diff-card:hover .diff-icon{background:rgba(255,255,255,.2)}
+.diff-card:hover .diff-title{color:#fff}
+.diff-card:hover .diff-desc{color:rgba(255,255,255,.8)}
+.diff-icon{width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:30px;box-shadow:0 2px 8px rgba(0,0,0,.08);transition:background .25s}
+.diff-title{font-size:17px;font-weight:700;color:var(--g800);margin-bottom:10px;transition:color .25s}
+.diff-desc{font-size:14px;color:var(--gr600);line-height:1.5;transition:color .25s}
+
+/* ── SPECIALTIES ── */
+.specialties{background:var(--gr50)}
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.spec-card{background:#fff;border:1px solid var(--gr200);border-radius:var(--r);padding:20px;display:flex;align-items:center;gap:14px;transition:all .2s}
+.spec-card:hover{border-color:var(--g500);background:var(--g50);box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.spec-icon{width:44px;height:44px;border-radius:10px;background:var(--g50);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;transition:background .2s}
+.spec-card:hover .spec-icon{background:var(--g100)}
+.spec-name{font-size:15px;font-weight:600;color:var(--gr800)}
+
+/* ── STRUCTURE ── */
+.structure-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.struct-photo{border-radius:var(--rl);overflow:hidden;aspect-ratio:4/3;background:var(--g50);position:relative}
+.struct-photo img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.struct-photo:hover img{transform:scale(1.05)}
+.struct-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--g500);font-size:14px;font-weight:500}
+
+/* ── SOCIAL PROOF ── */
+.social-proof{background:var(--g800)}
+.proof-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:15px;font-weight:600;padding:8px 18px;border-radius:100px;margin-bottom:40px}
+.review-card{background:#fff;border-radius:24px;padding:40px 48px;max-width:800px;margin:0 auto;box-shadow:var(--shl);position:relative}
+.review-card::before{content:'"';position:absolute;top:16px;left:36px;font-size:80px;color:var(--g100);font-family:Georgia,serif;line-height:1}
+.review-stars{display:flex;gap:4px;margin-bottom:20px;padding-top:16px}
+.review-stars span{color:#FFB800;font-size:22px}
+.review-text{font-size:18px;color:var(--gr800);line-height:1.7;margin-bottom:24px;font-style:italic}
+.review-author{font-size:15px;font-weight:700;color:var(--g600)}
+
+/* ── FAQ ── */
+.faq{background:var(--gr50)}
+.faq-list{max-width:800px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid var(--gr200);border-radius:var(--r);margin-bottom:12px;overflow:hidden;transition:border-color .2s}
+.faq-item.open{border-color:var(--g500)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;cursor:pointer;font-weight:600;font-size:16px;color:var(--gr900);gap:16px;user-select:none}
+.faq-q:hover{color:var(--g700)}
+.faq-chevron{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--g50);display:flex;align-items:center;justify-content:center;transition:all .25s;color:var(--g700)}
+.faq-item.open .faq-chevron{background:var(--g700);color:#fff;transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;font-size:15px;color:var(--gr600);line-height:1.6;padding:0 24px}
+.faq-item.open .faq-a{max-height:200px;padding:0 24px 20px}
+
+/* ── FINAL CTA ── */
+.final-cta{background:linear-gradient(135deg,var(--g700) 0%,var(--g900) 100%);text-align:center}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* ── FOOTER ── */
+footer{background:var(--g900);padding:48px 0 32px}
+.footer-inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px}
+.footer-logo{font-size:24px;font-weight:900;color:#fff;letter-spacing:-.5px}
+.footer-logo span{color:var(--g400)}
+.footer-contacts{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+.footer-link{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.7);text-decoration:none;font-size:15px;font-weight:500;transition:color .2s}
+.footer-link:hover{color:#fff}
+.footer-hr{width:100%;height:1px;background:rgba(255,255,255,.1)}
+.footer-copy{font-size:13px;color:rgba(255,255,255,.35)}
+
+/* ── FLOATING WA ── */
+.wa-float{position:fixed;bottom:24px;right:24px;width:60px;height:60px;background:var(--wa);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:9999;text-decoration:none;transition:all .2s;animation:wapulse 2.5s ease-in-out infinite}
+.wa-float:hover{background:var(--wad);transform:scale(1.1)}
+@keyframes wapulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)}50%{box-shadow:0 4px 30px rgba(37,211,102,.7),0 0 0 8px rgba(37,211,102,.1)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .diff-grid,.spec-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  section{padding:56px 0}
+  .hero .container{flex-direction:column;gap:36px}
+  .hero-img{flex:none;width:100%;height:240px}
+  .hero-ctas{flex-direction:column}
+  .hero-ctas .btn{width:100%}
+  .alerts-grid{grid-template-columns:1fr}
+  .structure-grid{grid-template-columns:1fr}
+  .review-card{padding:28px 24px}
+  .review-card::before{font-size:60px;top:10px;left:20px}
+  .review-text{font-size:16px}
+  .cta-btns{flex-direction:column;align-items:center}
+  .cta-btns .btn{width:100%;max-width:320px}
+  .footer-contacts{flex-direction:column;gap:16px}
+}
+@media(max-width:480px){
+  .diff-grid,.spec-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/554733663366?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20Vet%20Vale." class="wa-float" aria-label="Falar no WhatsApp" target="_blank" rel="noopener">
+  <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path fill="#fff" d="M16 0C7.164 0 0 7.164 0 16c0 2.82.736 5.47 2.02 7.77L0 32l8.46-2.22A15.93 15.93 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm0 29.33a13.26 13.26 0 01-6.75-1.84l-.48-.29-4.98 1.31 1.33-4.85-.32-.5A13.22 13.22 0 012.67 16C2.67 8.82 8.82 2.67 16 2.67c7.18 0 13.33 6.15 13.33 13.33 0 7.18-6.15 13.33-13.33 13.33zm7.3-9.98c-.4-.2-2.36-1.16-2.73-1.3-.37-.13-.64-.2-.9.2-.27.4-1.04 1.3-1.27 1.56-.23.27-.47.3-.87.1-.4-.2-1.7-.63-3.23-2-1.19-1.07-2-2.4-2.23-2.8-.23-.4-.02-.62.17-.82.18-.18.4-.47.6-.7.2-.23.27-.4.4-.67.14-.27.07-.5-.03-.7-.1-.2-.9-2.17-1.23-2.97-.33-.8-.67-.7-.9-.71H8.4c-.27 0-.7.1-1.07.5-.37.4-1.4 1.37-1.4 3.33s1.43 3.87 1.63 4.13c.2.27 2.83 4.33 6.87 6.07 4.03 1.73 4.03 1.16 4.76 1.08.73-.07 2.36-.97 2.7-1.9.33-.93.33-1.73.23-1.9-.1-.17-.37-.27-.77-.47z"/></svg>
+</a>
+
+<!-- ════ SEÇÃO 1 · HERO ════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">⭐ 4.9 no Google &nbsp;|&nbsp; +347 avaliações</div>
+      <h1>Clínica veterinária completa em Itapema</h1>
+      <p class="hero-sub">Consulta, exames e diagnóstico no mesmo lugar — atendimento de segunda a sábado, das 09h às 18h</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/554733663366?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20Vet%20Vale." class="btn btn-wa btn-lg" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path fill="#fff" d="M16 0C7.164 0 0 7.164 0 16c0 2.82.736 5.47 2.02 7.77L0 32l8.46-2.22A15.93 15.93 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm7.3 19.35c-.4-.2-2.36-1.16-2.73-1.3-.37-.13-.64-.2-.9.2-.27.4-1.04 1.3-1.27 1.56-.23.27-.47.3-.87.1-.4-.2-1.7-.63-3.23-2-1.19-1.07-2-2.4-2.23-2.8-.23-.4-.02-.62.17-.82.18-.18.4-.47.6-.7.2-.23.27-.4.4-.67.14-.27.07-.5-.03-.7-.1-.2-.9-2.17-1.23-2.97-.33-.8-.67-.7-.9-.71H8.4c-.27 0-.7.1-1.07.5-.37.4-1.4 1.37-1.4 3.33s1.43 3.87 1.63 4.13c.2.27 2.83 4.33 6.87 6.07 4.03 1.73 4.76 1.08 4.76 1.08.73-.07 2.36-.97 2.7-1.9.33-.93.33-1.73.23-1.9-.1-.17-.37-.27-.77-.47z"/></svg>
+          Falar no WhatsApp
+        </a>
+        <a href="tel:+554733663366" class="btn btn-outline-wh btn-lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg>
+          Ligar agora
+        </a>
+      </div>
+      <p class="hero-note">Nosso time responde em até 10 minutos</p>
+    </div>
+    <div class="hero-img">
+      <!-- Substitua src pelo caminho da foto da clínica -->
+      <img src="hero.jpg" alt="Vet Vale — Clínica Veterinária em Itapema">
+    </div>
+  </div>
+</section>
+
+<!-- ════ SEÇÃO 2 · SINAIS DE ALERTA ════ -->
+<section class="alerts">
+  <div class="container">
+    <p class="label">Fique atento</p>
+    <h2 class="title">Percebeu que seu pet não está bem?</h2>
+    <p class="sub">Pequenas mudanças no comportamento podem indicar algo que precisa de atenção. Veja alguns sinais comuns:</p>
+    <div class="alerts-grid">
+      <div class="alert-card">
+        <div class="alert-icon">😰</div>
+        <span class="alert-text">Mudança no comportamento ou no humor</span>
+      </div>
+      <div class="alert-card">
+        <div class="alert-icon">🦴</div>
+        <span class="alert-text">Dificuldade para andar ou se movimentar</span>
+      </div>
+      <div class="alert-card">
+        <div class="alert-icon">🔍</div>
+        <span class="alert-text">Nódulos, inchaços ou alterações na pele</span>
+      </div>
+      <div class="alert-card">
+        <div class="alert-icon">🤢</div>
+        <span class="alert-text">Falta de apetite, vômito ou apatia</span>
+      </div>
+      <div class="alert-card">
+        <div class="alert-icon">😣</div>
+        <span class="alert-text">Coceira intensa ou irritação persistente</span>
+      </div>
+      <div class="alert-card">
+        <div class="alert-icon">😴</div>
+        <span class="alert-text">Cansaço excessivo ou sinais de dor</span>
+      </div>
+    </div>
+    <div class="alerts-cta">
+      <a href="https://wa.me/554733663366?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20Vet%20Vale." class="btn btn-wa btn-lg" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path fill="#fff" d="M16 0C7.164 0 0 7.164 0 16c0 2.82.736 5.47 2.02 7.77L0 32l8.46-2.22A15.93 15.93 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm7.3 19.35c-.4-.2-2.36-1.16-2.73-1.3-.37-.13-.64-.2-.9.2-.27.4-1.04 1.3-1.27 1.56-.23.27-.47.3-.87.1-.4-.2-1.7-.63-3.23-2-1.19-1.07-2-2.4-2.23-2.8-.23-.4-.02-.62.17-.82.18-.18.4-.47.6-.7.2-.23.27-.4.4-.67.14-.27.07-.5-.03-.7-.1-.2-.9-2.17-1.23-2.97-.33-.8-.67-.7-.9-.71H8.4c-.27 0-.7.1-1.07.5-.37.4-1.4 1.37-1.4 3.33s1.43 3.87 1.63 4.13c.2.27 2.83 4.33 6.87 6.07 4.03 1.73 4.76 1.08 4.76 1.08.73-.07 2.36-.97 2.7-1.9.33-.93.33-1.73.23-1.9-.1-.17-.37-.27-.77-.47z"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SEÇÃO 3 · DIFERENCIAIS ════ -->
+<section>
+  <div class="container">
+    <p class="label">Estrutura completa</p>
+    <h2 class="title">Tudo que seu pet precisa no mesmo lugar</h2>
+    <p class="sub">Na Vet Vale é possível realizar consulta, exames e diagnóstico na própria clínica. Isso evita que você precise levar seu animal para diferentes lugares.</p>
+    <div class="diff-grid">
+      <div class="diff-card">
+        <div class="diff-icon">🩻</div>
+        <h3 class="diff-title">Raio-X veterinário</h3>
+        <p class="diff-desc">Diagnóstico por imagem para fraturas e alterações internas</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">🔬</div>
+        <h3 class="diff-title">Ultrassom veterinário</h3>
+        <p class="diff-desc">Avaliação de órgãos e estruturas internas</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">🧪</div>
+        <h3 class="diff-title">Exames laboratoriais</h3>
+        <p class="diff-desc">Hemograma, bioquímica e análises clínicas</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">🩺</div>
+        <h3 class="diff-title">Avaliação clínica completa</h3>
+        <p class="diff-desc">Consulta detalhada com especialistas</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SEÇÃO 4 · ESPECIALIDADES ════ -->
+<section class="specialties">
+  <div class="container">
+    <p class="label">Especialidades</p>
+    <h2 class="title">Atendimento veterinário em Itapema</h2>
+    <div class="spec-grid">
+      <div class="spec-card"><div class="spec-icon">🏥</div><span class="spec-name">Clínica veterinária</span></div>
+      <div class="spec-card"><div class="spec-icon">🦴</div><span class="spec-name">Ortopedia veterinária</span></div>
+      <div class="spec-card"><div class="spec-icon">🧴</div><span class="spec-name">Dermatologia veterinária</span></div>
+      <div class="spec-card"><div class="spec-icon">⚕️</div><span class="spec-name">Cirurgias veterinárias</span></div>
+      <div class="spec-card"><div class="spec-icon">🎗️</div><span class="spec-name">Oncologia veterinária</span></div>
+      <div class="spec-card"><div class="spec-icon">🔬</div><span class="spec-name">Endocrinologia veterinária</span></div>
+      <div class="spec-card"><div class="spec-icon">👁️</div><span class="spec-name">Oftalmologia veterinária</span></div>
+      <div class="spec-card"><div class="spec-icon">✂️</div><span class="spec-name">Banho e tosa</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SEÇÃO 5 · ESTRUTURA ════ -->
+<section>
+  <div class="container">
+    <p class="label">Nossa clínica</p>
+    <h2 class="title">Estrutura preparada para cuidar do seu pet</h2>
+    <p class="sub">Nossa clínica conta com estrutura moderna e equipamentos de última geração para oferecer o melhor atendimento ao seu animal.</p>
+    <div class="structure-grid">
+      <div class="struct-photo">
+        <!-- Substitua src pelas fotos reais da clínica -->
+        <img src="estrutura-1.jpg" alt="Recepção Vet Vale">
+      </div>
+      <div class="struct-photo">
+        <img src="estrutura-2.jpg" alt="Sala de atendimento Vet Vale">
+      </div>
+      <div class="struct-photo">
+        <img src="estrutura-3.jpg" alt="Equipamentos Vet Vale">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SEÇÃO 6 · PROVA SOCIAL ════ -->
+<section class="social-proof">
+  <div class="container" style="text-align:center">
+    <p class="label label--wh">Avaliações</p>
+    <h2 class="title title--wh">O que dizem os tutores que já passaram pela Vet Vale</h2>
+    <div class="proof-badge">⭐ 4.9 &nbsp;|&nbsp; +347 avaliações no Google</div>
+    <div class="review-card">
+      <div class="review-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="review-text">"A clínica VetVale de Itapema é a melhor que já conheci. Doutores de ponta: Dr. Neto um veterinário na área, Dr. Thiago um excelente profissional. Só tenho elogios. Eles já salvaram 3 pets meus que estavam sem esperanças já. Casos externos, são realmente milagrosos, trabalham com amor aos animais."</p>
+      <p class="review-author">— Ivane Lúcia</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SEÇÃO 7 · FAQ ════ -->
+<section class="faq">
+  <div class="container">
+    <p class="label" style="text-align:center">Dúvidas</p>
+    <h2 class="title" style="text-align:center;margin-bottom:48px">Perguntas frequentes</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Vocês atendem urgência?
+          <div class="faq-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="faq-a">Sim, atendemos casos de urgência. Para emergências fora do horário comercial, entre em contato pelo nosso número de plantão.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Preciso agendar consulta?
+          <div class="faq-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="faq-a">Não é necessário agendamento para consultas de rotina. Pode vir diretamente à clínica.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Vocês fazem exames na clínica?
+          <div class="faq-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="faq-a">Sim, realizamos raio-x, ultrassom e exames laboratoriais na própria clínica.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          A clínica atende à noite?
+          <div class="faq-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="faq-a">Temos plantão 24h para emergências. Para atendimento de rotina, funcionamos de segunda a sábado das 09h às 18h.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SEÇÃO 8 · CTA FINAL ════ -->
+<section class="final-cta">
+  <div class="container">
+    <p class="label label--wh">Atendimento</p>
+    <h2 class="title title--wh">Precisa de atendimento veterinário em Itapema?</h2>
+    <p class="sub sub--wh" style="margin:0 auto 40px">Entre em contato para receber orientação ou agendar avaliação.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/554733663366?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20Vet%20Vale." class="btn btn-wa btn-lg" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path fill="#fff" d="M16 0C7.164 0 0 7.164 0 16c0 2.82.736 5.47 2.02 7.77L0 32l8.46-2.22A15.93 15.93 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm7.3 19.35c-.4-.2-2.36-1.16-2.73-1.3-.37-.13-.64-.2-.9.2-.27.4-1.04 1.3-1.27 1.56-.23.27-.47.3-.87.1-.4-.2-1.7-.63-3.23-2-1.19-1.07-2-2.4-2.23-2.8-.23-.4-.02-.62.17-.82.18-.18.4-.47.6-.7.2-.23.27-.4.4-.67.14-.27.07-.5-.03-.7-.1-.2-.9-2.17-1.23-2.97-.33-.8-.67-.7-.9-.71H8.4c-.27 0-.7.1-1.07.5-.37.4-1.4 1.37-1.4 3.33s1.43 3.87 1.63 4.13c.2.27 2.83 4.33 6.87 6.07 4.03 1.73 4.76 1.08 4.76 1.08.73-.07 2.36-.97 2.7-1.9.33-.93.33-1.73.23-1.9-.1-.17-.37-.27-.77-.47z"/></svg>
+        Falar no WhatsApp
+      </a>
+      <a href="tel:+554733663366" class="btn btn-outline-wh btn-lg">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg>
+        Ligar agora
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ RODAPÉ ════ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">Vet<span>Vale</span></div>
+      <div class="footer-contacts">
+        <a href="tel:+554733663366" class="footer-link">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg>
+          (47) 99999-3707
+        </a>
+        <a href="https://wa.me/554733663366?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20Vet%20Vale." class="footer-link" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 32 32" fill="none"><path fill="currentColor" d="M16 0C7.164 0 0 7.164 0 16c0 2.82.736 5.47 2.02 7.77L0 32l8.46-2.22A15.93 15.93 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm7.3 19.35c-.4-.2-2.36-1.16-2.73-1.3-.37-.13-.64-.2-.9.2-.27.4-1.04 1.3-1.27 1.56-.23.27-.47.3-.87.1-.4-.2-1.7-.63-3.23-2-1.19-1.07-2-2.4-2.23-2.8-.23-.4-.02-.62.17-.82.18-.18.4-.47.6-.7.2-.23.27-.4.4-.67.14-.27.07-.5-.03-.7-.1-.2-.9-2.17-1.23-2.97-.33-.8-.67-.7-.9-.71H8.4c-.27 0-.7.1-1.07.5-.37.4-1.4 1.37-1.4 3.33s1.43 3.87 1.63 4.13c.2.27 2.83 4.33 6.87 6.07 4.03 1.73 4.76 1.08 4.76 1.08.73-.07 2.36-.97 2.7-1.9.33-.93.33-1.73.23-1.9-.1-.17-.37-.27-.77-.47z"/></svg>
+          WhatsApp
+        </a>
+        <a href="https://instagram.com/vetvale" class="footer-link" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          @vetvale
+        </a>
+        <a href="https://maps.google.com/?q=Vet+Vale+Itapema+SC" class="footer-link" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="currentColor"/></svg>
+          Itapema — SC, Brasil
+        </a>
+      </div>
+      <div class="footer-hr"></div>
+      <p class="footer-copy">© 2026 Vet Vale — Clínica Veterinária. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(el) {
+  var item = el.parentElement;
+  var isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open')});
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
