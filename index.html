@@ -69,7 +69,7 @@ section{padding:72px 0}
 .hero .container{display:flex;align-items:center;gap:56px;position:relative;z-index:1}
 .hero-content{flex:1}
 .hero-img{flex:0 0 420px;height:400px;border-radius:var(--rl);overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
-.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:left center}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:14px;font-weight:600;padding:8px 16px;border-radius:100px;margin-bottom:24px}
 .hero h1{font-size:clamp(30px,5vw,52px);font-weight:900;color:#fff;line-height:1.1;margin-bottom:20px}
 .hero-sub{font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,.85);margin-bottom:36px;max-width:520px}
@@ -116,12 +116,25 @@ section{padding:72px 0}
 /* ── SOCIAL PROOF ── */
 .social-proof{background:var(--g800)}
 .proof-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:15px;font-weight:600;padding:8px 18px;border-radius:100px;margin-bottom:40px}
-.review-card{background:#fff;border-radius:24px;padding:40px 48px;max-width:800px;margin:0 auto;box-shadow:var(--shl);position:relative}
-.review-card::before{content:'"';position:absolute;top:16px;left:36px;font-size:80px;color:var(--g100);font-family:Georgia,serif;line-height:1}
-.review-stars{display:flex;gap:4px;margin-bottom:20px;padding-top:16px}
-.review-stars span{color:#FFB800;font-size:22px}
-.review-text{font-size:18px;color:var(--gr800);line-height:1.7;margin-bottom:24px;font-style:italic}
+/* CAROUSEL */
+.carousel-wrap{position:relative;max-width:900px;margin:0 auto;overflow:hidden}
+.carousel-track{display:flex;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.carousel-slide{min-width:100%;padding:0 8px}
+.review-card{background:#fff;border-radius:24px;padding:40px 48px;box-shadow:var(--shl);position:relative;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.review-card::before{content:'"';position:absolute;top:16px;left:36px;font-size:80px;color:var(--g100);font-family:Georgia,serif;line-height:1;pointer-events:none}
+.review-stars{display:flex;gap:4px;margin-bottom:16px;padding-top:16px}
+.review-stars span{color:#FFB800;font-size:20px}
+.review-text{font-size:17px;color:var(--gr800);line-height:1.7;margin-bottom:20px;font-style:italic;flex:1}
+.review-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .review-author{font-size:15px;font-weight:700;color:var(--g600)}
+.review-source{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gr400)}
+.carousel-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:28px}
+.carousel-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;flex-shrink:0}
+.carousel-btn:hover{background:rgba(255,255,255,.3)}
+.carousel-dots{display:flex;gap:8px;align-items:center}
+.carousel-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:all .25s;border:none;padding:0}
+.carousel-dot.active{background:#fff;width:24px;border-radius:100px}
+@media(max-width:768px){.review-card{padding:28px 24px;min-height:auto}.review-card::before{font-size:60px;top:10px;left:20px}.review-text{font-size:15px}}
 
 /* ── FAQ ── */
 .faq{background:var(--gr50)}
@@ -198,7 +211,7 @@ footer{background:var(--g900);padding:48px 0 32px}
           <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path fill="#fff" d="M16 0C7.164 0 0 7.164 0 16c0 2.82.736 5.47 2.02 7.77L0 32l8.46-2.22A15.93 15.93 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm7.3 19.35c-.4-.2-2.36-1.16-2.73-1.3-.37-.13-.64-.2-.9.2-.27.4-1.04 1.3-1.27 1.56-.23.27-.47.3-.87.1-.4-.2-1.7-.63-3.23-2-1.19-1.07-2-2.4-2.23-2.8-.23-.4-.02-.62.17-.82.18-.18.4-.47.6-.7.2-.23.27-.4.4-.67.14-.27.07-.5-.03-.7-.1-.2-.9-2.17-1.23-2.97-.33-.8-.67-.7-.9-.71H8.4c-.27 0-.7.1-1.07.5-.37.4-1.4 1.37-1.4 3.33s1.43 3.87 1.63 4.13c.2.27 2.83 4.33 6.87 6.07 4.03 1.73 4.76 1.08 4.76 1.08.73-.07 2.36-.97 2.7-1.9.33-.93.33-1.73.23-1.9-.1-.17-.37-.27-.77-.47z"/></svg>
           Falar no WhatsApp
         </a>
-        <a href="tel:+554733663366" class="btn btn-outline-wh btn-lg">
+        <a href="tel:+554799913797" class="btn btn-outline-wh btn-lg">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg>
           Ligar agora
         </a>
@@ -328,14 +341,102 @@ footer{background:var(--g900);padding:48px 0 32px}
   <div class="container" style="text-align:center">
     <p class="label label--wh">Avaliações</p>
     <h2 class="title title--wh">O que dizem os tutores que já passaram pela Vet Vale</h2>
-    <div class="proof-badge">⭐ 4.9 &nbsp;|&nbsp; +347 avaliações no Google</div>
-    <div class="review-card">
-      <div class="review-stars">
-        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+    <div class="proof-badge">⭐ 4.9 &nbsp;|&nbsp; +344 avaliações no Google</div>
+
+    <div class="carousel-wrap">
+      <div class="carousel-track" id="carouselTrack">
+
+        <div class="carousel-slide">
+          <div class="review-card">
+            <div>
+              <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+              <p class="review-text">"A clínica VetVale de Itapema é a melhor que já conheci. Doutores de ponta! Dr. Neto um veterano na área, Dr. Thiago um excelente profissional. Só tenho elogios — eles já salvaram 3 pets meus que estavam sem esperanças. Trabalham com amor aos animais."</p>
+            </div>
+            <div class="review-footer">
+              <span class="review-author">— Ivane Lúcia · Local Guide</span>
+              <span class="review-source"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg> Google</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="review-card">
+            <div>
+              <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+              <p class="review-text">"Excelente atendimento sempre! Profissionais cuidadosos e atenciosos com nossos pets, desde os casos mais rotineiros até aqueles mais delicados. Super recomendo!"</p>
+            </div>
+            <div class="review-footer">
+              <span class="review-author">— Avaliação no Google</span>
+              <span class="review-source"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg> Google</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="review-card">
+            <div>
+              <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+              <p class="review-text">"Sem palavras para falar do Dr. Neto, que é um profissional e humano incrivelmente bom!"</p>
+            </div>
+            <div class="review-footer">
+              <span class="review-author">— Avaliação no Google</span>
+              <span class="review-source"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg> Google</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="review-card">
+            <div>
+              <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+              <p class="review-text">"Os melhores profissionais da região. Atendimento especializado com a melhor estrutura para os pets."</p>
+            </div>
+            <div class="review-footer">
+              <span class="review-author">— Avaliação no Google</span>
+              <span class="review-source"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg> Google</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="review-card">
+            <div>
+              <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+              <p class="review-text">"Profissionais incríveis — obrigada Neto por cuidar da Meg e toda a equipe!"</p>
+            </div>
+            <div class="review-footer">
+              <span class="review-author">— Avaliação no Google</span>
+              <span class="review-source"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg> Google</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="review-card">
+            <div>
+              <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+              <p class="review-text">"Atendimento top do Tiago — anos levamos nosso pet lá, sempre simpático e atencioso."</p>
+            </div>
+            <div class="review-footer">
+              <span class="review-author">— Avaliação no Google</span>
+              <span class="review-source"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg> Google</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /carousel-track -->
+
+      <div class="carousel-controls">
+        <button class="carousel-btn" id="prevBtn" aria-label="Anterior">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="carousel-dots" id="carouselDots"></div>
+        <button class="carousel-btn" id="nextBtn" aria-label="Próximo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
-      <p class="review-text">"A clínica VetVale de Itapema é a melhor que já conheci. Doutores de ponta: Dr. Neto um veterinário na área, Dr. Thiago um excelente profissional. Só tenho elogios. Eles já salvaram 3 pets meus que estavam sem esperanças já. Casos externos, são realmente milagrosos, trabalham com amor aos animais."</p>
-      <p class="review-author">— Ivane Lúcia</p>
-    </div>
+    </div><!-- /carousel-wrap -->
+
   </div>
 </section>
 
@@ -388,7 +489,7 @@ footer{background:var(--g900);padding:48px 0 32px}
         <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path fill="#fff" d="M16 0C7.164 0 0 7.164 0 16c0 2.82.736 5.47 2.02 7.77L0 32l8.46-2.22A15.93 15.93 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm7.3 19.35c-.4-.2-2.36-1.16-2.73-1.3-.37-.13-.64-.2-.9.2-.27.4-1.04 1.3-1.27 1.56-.23.27-.47.3-.87.1-.4-.2-1.7-.63-3.23-2-1.19-1.07-2-2.4-2.23-2.8-.23-.4-.02-.62.17-.82.18-.18.4-.47.6-.7.2-.23.27-.4.4-.67.14-.27.07-.5-.03-.7-.1-.2-.9-2.17-1.23-2.97-.33-.8-.67-.7-.9-.71H8.4c-.27 0-.7.1-1.07.5-.37.4-1.4 1.37-1.4 3.33s1.43 3.87 1.63 4.13c.2.27 2.83 4.33 6.87 6.07 4.03 1.73 4.76 1.08 4.76 1.08.73-.07 2.36-.97 2.7-1.9.33-.93.33-1.73.23-1.9-.1-.17-.37-.27-.77-.47z"/></svg>
         Falar no WhatsApp
       </a>
-      <a href="tel:+554733663366" class="btn btn-outline-wh btn-lg">
+      <a href="tel:+554799913797" class="btn btn-outline-wh btn-lg">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg>
         Ligar agora
       </a>
@@ -402,17 +503,17 @@ footer{background:var(--g900);padding:48px 0 32px}
     <div class="footer-inner">
       <div class="footer-logo">Vet<span>Vale</span></div>
       <div class="footer-contacts">
-        <a href="tel:+554733663366" class="footer-link">
+        <a href="tel:+554799913797" class="footer-link">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg>
-          (47) 99999-3707
+          (47) 9991-3797
         </a>
         <a href="https://wa.me/554733663366?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20Vet%20Vale." class="footer-link" target="_blank" rel="noopener">
           <svg width="17" height="17" viewBox="0 0 32 32" fill="none"><path fill="currentColor" d="M16 0C7.164 0 0 7.164 0 16c0 2.82.736 5.47 2.02 7.77L0 32l8.46-2.22A15.93 15.93 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm7.3 19.35c-.4-.2-2.36-1.16-2.73-1.3-.37-.13-.64-.2-.9.2-.27.4-1.04 1.3-1.27 1.56-.23.27-.47.3-.87.1-.4-.2-1.7-.63-3.23-2-1.19-1.07-2-2.4-2.23-2.8-.23-.4-.02-.62.17-.82.18-.18.4-.47.6-.7.2-.23.27-.4.4-.67.14-.27.07-.5-.03-.7-.1-.2-.9-2.17-1.23-2.97-.33-.8-.67-.7-.9-.71H8.4c-.27 0-.7.1-1.07.5-.37.4-1.4 1.37-1.4 3.33s1.43 3.87 1.63 4.13c.2.27 2.83 4.33 6.87 6.07 4.03 1.73 4.76 1.08 4.76 1.08.73-.07 2.36-.97 2.7-1.9.33-.93.33-1.73.23-1.9-.1-.17-.37-.27-.77-.47z"/></svg>
           WhatsApp
         </a>
-        <a href="https://instagram.com/vetvale" class="footer-link" target="_blank" rel="noopener">
+        <a href="https://www.instagram.com/vetvale_/" class="footer-link" target="_blank" rel="noopener">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          @vetvale
+          @vetvale_
         </a>
         <a href="https://maps.google.com/?q=Vet+Vale+Itapema+SC" class="footer-link" target="_blank" rel="noopener">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="currentColor"/></svg>
@@ -432,6 +533,49 @@ function toggleFaq(el) {
   document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open')});
   if (!isOpen) item.classList.add('open');
 }
+
+(function() {
+  var track = document.getElementById('carouselTrack');
+  var dotsWrap = document.getElementById('carouselDots');
+  if (!track) return;
+  var slides = track.children.length;
+  var cur = 0;
+  var timer;
+
+  for (var i = 0; i < slides; i++) {
+    var dot = document.createElement('button');
+    dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Depoimento ' + (i + 1));
+    (function(idx) { dot.addEventListener('click', function() { goTo(idx); }); })(i);
+    dotsWrap.appendChild(dot);
+  }
+
+  function goTo(idx) {
+    cur = (idx + slides) % slides;
+    track.style.transform = 'translateX(-' + (cur * 100) + '%)';
+    dotsWrap.querySelectorAll('.carousel-dot').forEach(function(d, i) {
+      d.classList.toggle('active', i === cur);
+    });
+    resetTimer();
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', function() { goTo(cur - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function() { goTo(cur + 1); });
+
+  // Touch/swipe
+  var startX = 0;
+  track.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; }, {passive:true});
+  track.addEventListener('touchend', function(e) {
+    var diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) goTo(diff > 0 ? cur + 1 : cur - 1);
+  }, {passive:true});
+
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(function() { goTo(cur + 1); }, 5000);
+  }
+  resetTimer();
+})();
 </script>
 </body>
 </html>
